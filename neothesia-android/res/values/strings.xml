@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Neothesia Remote</string>
+    <string name="address_title">Address of your PC</string>
+    <string name="address_help">Run neothesia-remote on the PC that your piano is connected to, and use the same network.</string>
+    <string name="address_hint">192.168.1.20:8700</string>
+    <string name="connect">Connect</string>
+    <string name="bad_address">That is not a valid address</string>
+    <string name="no_connection">No answer from %1$s. Is the PC on, and neothesia-remote running?</string>
+</resources>
