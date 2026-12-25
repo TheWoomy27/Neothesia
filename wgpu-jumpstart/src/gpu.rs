@@ -123,6 +123,13 @@ impl Gpu {
             })
             .await?;
 
+        // WebGL2 has no storage buffers, and neothesia does not use any
+        let base_limits = if cfg!(target_family = "wasm") {
+            wgpu::Limits::downlevel_webgl2_defaults()
+        } else {
+            wgpu::Limits::downlevel_defaults()
+        };
+
         let (device, queue) = adapter
             .request_device(&wgpu::DeviceDescriptor {
                 required_features: wgpu::Features::empty(),
@@ -133,7 +140,7 @@ impl Gpu {
                     max_compute_workgroup_size_y: 0,
                     max_compute_workgroup_size_z: 0,
                     max_compute_workgroups_per_dimension: 0,
-                    ..wgpu::Limits::downlevel_defaults()
+                    ..base_limits
                 }
                 .using_resolution(adapter.limits()),
                 ..Default::default()

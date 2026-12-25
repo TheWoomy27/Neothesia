@@ -29,3 +29,27 @@ build-recorder:
 run-recorder:
 	cargo run --release -p neothesia-cli -- $(file)
 
+# Phone and browser client, needs: rustup target add wasm32-unknown-unknown
+# and wasm-bindgen-cli in the version that Cargo.lock uses for wasm-bindgen
+build-web:
+	cargo build -p neothesia-web --target wasm32-unknown-unknown --profile release-web
+	wasm-bindgen --target web --no-typescript --out-dir target/web \
+		target/wasm32-unknown-unknown/release-web/neothesia_web.wasm
+	cp neothesia-web/www/* target/web/
+
+# Android app, needs a JDK and the Android SDK
+build-android:
+	neothesia-android/build.sh
+	mkdir -p target/web
+	cp target/android/neothesia-remote.apk target/web/
+
+# Installs for the current user and starts at login
+install-remote: build-web
+	cargo build --release -p neothesia-remote
+	install -Dm755 target/release/neothesia-remote ~/.local/bin/neothesia-remote
+	mkdir -p ~/.local/share/neothesia/web
+	cp target/web/* ~/.local/share/neothesia/web/
+	install -Dm644 neothesia-remote/neothesia-remote.service ~/.config/systemd/user/neothesia-remote.service
+	systemctl --user daemon-reload
+	systemctl --user enable neothesia-remote
+	systemctl --user restart neothesia-remote

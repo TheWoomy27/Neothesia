@@ -1,0 +1,10 @@
+[Unit]
+Description=Neothesia for phones and browsers
+
+[Service]
+ExecStart=%h/.local/bin/neothesia-remote
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,11 +1,16 @@
-use std::{env, path::PathBuf};
+use std::path::PathBuf;
 
+#[cfg(not(any(target_family = "wasm", target_os = "macos")))]
+use std::env;
+
+#[cfg(all(target_family = "unix", not(target_os = "macos")))]
 fn home() -> Option<PathBuf> {
     env::var_os("HOME")
         .filter(|h| !h.is_empty())
         .map(PathBuf::from)
 }
 
+#[cfg(all(target_family = "unix", not(target_os = "macos")))]
 fn xdg_config() -> Option<PathBuf> {
     env::var_os("XDG_CONFIG_HOME")
         .filter(|h| !h.is_empty())
@@ -52,6 +57,10 @@ pub fn default_sf2() -> Option<PathBuf> {
 
     #[cfg(target_os = "macos")]
     return bundled_resource_path("default", "sf2").map(PathBuf::from);
+
+    // No file system in the browser
+    #[cfg(target_family = "wasm")]
+    return None;
 }
 
 pub fn settings_ron() -> Option<PathBuf> {
@@ -63,6 +72,9 @@ pub fn settings_ron() -> Option<PathBuf> {
 
     #[cfg(target_os = "macos")]
     return bundled_resource_path("settings", "ron").map(PathBuf::from);
+
+    #[cfg(target_family = "wasm")]
+    return None;
 }
 
 /// File next to the executable

@@ -7,6 +7,7 @@ struct ViewUniform {
 struct TimeUniform {
     time: f32,
     speed: f32,
+    _padding: vec2<f32>,
 }
 
 @group(0) @binding(0)

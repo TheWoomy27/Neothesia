@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#25232a" />
+    <meta name="color-scheme" content="dark" />
+    <title>Neothesia</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <canvas id="canvas" aria-label="Falling notes and piano keyboard"></canvas>
+
+    <main id="library">
+      <header>
+        <h1>Songs</h1>
+        <p id="piano-status" role="status"></p>
+        <label class="output">
+          <span>Sound</span>
+          <select id="output"></select>
+        </label>
+      </header>
+      <input id="search" type="search" placeholder="Search songs" aria-label="Search songs" autocomplete="off" />
+      <div id="songs"></div>
+    </main>
+
+    <section id="player" hidden aria-label="Player">
+      <div class="bar">
+        <button id="back" aria-label="Back to songs"><svg><use href="#i-back" /></svg></button>
+        <h2 id="title"></h2>
+
+        <div class="group">
+          <button id="measure-back" aria-label="Back one measure"><svg><use href="#i-prev" /></svg></button>
+          <button id="play" class="primary" aria-label="Play">
+            <svg class="when-paused"><use href="#i-play" /></svg>
+            <svg class="when-playing"><use href="#i-pause" /></svg>
+          </button>
+          <button id="measure-forward" aria-label="Forward one measure"><svg><use href="#i-next" /></svg></button>
+        </div>
+
+        <div class="group speed">
+          <button id="slower" aria-label="Slower"><svg><use href="#i-minus" /></svg></button>
+          <button id="speed" aria-label="Reset speed to 100%">100%</button>
+          <button id="faster" aria-label="Faster"><svg><use href="#i-plus" /></svg></button>
+        </div>
+
+        <div class="group">
+          <button id="loop" aria-expanded="false" aria-controls="loop-panel">Loop</button>
+          <button id="parts" aria-expanded="false" aria-controls="parts-panel">Parts</button>
+          <button id="names" aria-pressed="false" aria-label="Note names">ABC</button>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <span id="measure"></span>
+        <div id="seek" role="slider" tabindex="0" aria-label="Song position" aria-valuemin="0">
+          <div id="seek-loop" hidden></div>
+          <div id="seek-fill"></div>
+        </div>
+        <span id="clock"></span>
+      </div>
+
+      <div id="loop-panel" class="panel" hidden>
+        <div class="row">
+          <span>From measure</span>
+          <button data-loop="first" data-step="-1" aria-label="Start one measure earlier"><svg><use href="#i-minus" /></svg></button>
+          <output id="loop-first"></output>
+          <button data-loop="first" data-step="1" aria-label="Start one measure later"><svg><use href="#i-plus" /></svg></button>
+        </div>
+        <div class="row">
+          <span>To measure</span>
+          <button data-loop="last" data-step="-1" aria-label="End one measure earlier"><svg><use href="#i-minus" /></svg></button>
+          <output id="loop-last"></output>
+          <button data-loop="last" data-step="1" aria-label="End one measure later"><svg><use href="#i-plus" /></svg></button>
+        </div>
+        <button id="loop-toggle" class="wide"></button>
+      </div>
+
+      <div id="parts-panel" class="panel" hidden></div>
+    </section>
+
+    <p id="notice" role="alert" hidden></p>
+
+    <svg hidden>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12" /></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></symbol>
+    </svg>
+  </body>
+</html>
