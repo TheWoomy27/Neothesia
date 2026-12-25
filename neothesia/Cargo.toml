@@ -9,7 +9,7 @@ default-run = "neothesia"
 default = []
 
 profiling-on = ["profiling/profile-with-puffin", "puffin", "puffin_http"]
-fluid-synth = ["fluidlite"]
+fluid-synth = ["sound-output/fluid-synth"]
 
 [dependencies]
 thiserror.workspace = true
@@ -26,16 +26,13 @@ nuon.workspace = true
 futures-channel.workspace = true
 cosmic-text.workspace = true
 sys-locale.workspace = true
-anyhow.workspace = true
 
 bytes.workspace = true
 lilt.workspace = true
 winit.workspace = true
 rfd.workspace = true
 
-cpal.workspace = true
-fluidlite = { workspace = true, optional = true }
-oxisynth.workspace = true
+sound-output.workspace = true
 
 profiling.workspace = true
 puffin = { workspace = true, optional = true }

@@ -1,3 +1,7 @@
+//! Where notes are played: the built-in synth or a MIDI device
+
+#![allow(clippy::single_match)]
+
 mod midi_backend;
 use midi_backend::{MidiBackend, MidiPortInfo};
 
@@ -141,13 +145,8 @@ impl OutputManager {
                                 desc,
                                 OutputConnection::Synth(synth.new_output_connection(&font)),
                             );
-                        } else if let Some(path) = crate::utils::resources::default_sf2()
-                            && path.exists()
-                        {
-                            self.output_connection = (
-                                desc,
-                                OutputConnection::Synth(synth.new_output_connection(&path)),
-                            );
+                        } else {
+                            log::error!("No soundfont for the synth");
                         }
                     }
                 }

@@ -1,0 +1,17 @@
+[package]
+name = "sound-output"
+version = "0.1.0"
+edition.workspace = true
+
+[features]
+fluid-synth = ["fluidlite"]
+
+[dependencies]
+anyhow.workspace = true
+log.workspace = true
+midi-file.workspace = true
+midi-io.workspace = true
+
+cpal.workspace = true
+fluidlite = { workspace = true, optional = true }
+oxisynth.workspace = true

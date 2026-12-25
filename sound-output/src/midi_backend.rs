@@ -1,6 +1,6 @@
 use std::{cell::RefCell, collections::HashSet, rc::Rc};
 
-use crate::output_manager::OutputDescriptor;
+use crate::OutputDescriptor;
 
 use midi_file::midly::{
     self,

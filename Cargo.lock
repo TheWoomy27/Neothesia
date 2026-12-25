@@ -1622,13 +1622,10 @@ dependencies = [
 name = "neothesia"
 version = "0.5.0"
 dependencies = [
- "anyhow",
  "bytes",
  "cosmic-text",
- "cpal",
  "embed-resource",
  "env_logger",
- "fluidlite",
  "futures-channel",
  "lilt",
  "log",
@@ -1637,13 +1634,13 @@ dependencies = [
  "neothesia-core",
  "neothesia-image",
  "nuon",
- "oxisynth",
  "piano-layout",
  "pollster",
  "profiling",
  "puffin",
  "puffin_http",
  "rfd",
+ "sound-output",
  "sys-locale",
  "thiserror 2.0.21",
  "wgpu",
@@ -3043,6 +3040,19 @@ name = "smol_str"
 version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eeb7109d23f319619d4cc0de5464613c8b7b1a09db2774a58101459cf6be2f10"
+
+[[package]]
+name = "sound-output"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "cpal",
+ "fluidlite",
+ "log",
+ "midi-file",
+ "midi-io",
+ "oxisynth",
+]
 
 [[package]]
 name = "soundfont"

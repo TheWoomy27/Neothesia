@@ -4,7 +4,6 @@ mod context;
 mod icons;
 mod input_manager;
 mod locals;
-mod output_manager;
 mod scene;
 mod song;
 mod utils;
@@ -14,6 +13,7 @@ use std::{sync::Arc, time::Duration};
 use context::Context;
 use scene::{Scene, menu_scene, playing_scene};
 use song::Song;
+use sound_output as output_manager;
 use utils::window::WindowState;
 
 use midi_file::midly::MidiMessage;
