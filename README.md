@@ -14,6 +14,11 @@ If you have any questions, feel free to join my Discord
 
 [<img alt="Discord" src="https://img.shields.io/discord/273176778946641920?logo=discord&style=for-the-badge&color=%23a051ee">](https://discord.gg/sgeZuVA)
 
+## Play from a phone or browser
+
+This fork adds [Neothesia Remote](neothesia-remote/README.md): the piano stays connected to the PC,
+and any phone, tablet or browser on the same network shows the notes and controls the song.
+
 ## Screenshots
 
 ![image](https://github.com/PolyMeilex/Neothesia/assets/20758186/65483bab-0b74-4fd4-90b1-fdd00508b676)
